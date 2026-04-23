@@ -1,4 +1,9 @@
+import CardDetails from "./CardDetails";
+
 export default function BankCard({ loan }) {
+    function showDetails(){
+        document.getElementById(`detail-${loan.id}`).classList.toggle('show')
+    }
   return (
     <div className={`card ${loan.recommended ? "borderREc" : ""}`}>
       <div className="card-header">
@@ -19,8 +24,10 @@ export default function BankCard({ loan }) {
       </div>
 
       <div className="card-footer">
-        <span>Show Details</span>
+        <button onClick={showDetails}>Show Details</button>
       </div>
+      <CardDetails loan={loan}/>
     </div>
+    
   );
 }
